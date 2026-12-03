@@ -1,0 +1,27 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Hot Wheels Shop";
+}
+
+<div class="product-grid">
+    @foreach (var car in Model.Cars)
+    {
+        <div class="product-card">
+            <div class="card-img-wrap" onclick="openImageModal('@car.ImageUrl', '@car.Name.Replace("'", "\\'") ')" title="Click to view full photo">
+                <img src="@car.ImageUrl" class="card-img" alt="@car.Name" onerror="this.src='/favicon.ico';" />
+            </div>
+            <div class="card-body">
+                <div class="card-title">@car.Name</div>
+                <div class="card-sub">@car.Series &bull; Seller: @car.SellerName</div>
+                <div class="card-bottom">
+                    <span class="card-price">&dollar;@car.Price.ToString("F2")</span>
+                    <button type="button" class="btn-buy" 
+                            onclick="Cart.add({ id: @car.Id, name: '@car.Name.Replace("'", "\\'") ', price: @car.Price, image: '@car.ImageUrl' })">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
